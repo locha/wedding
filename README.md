@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ankit & Spandita Wedding Website
 
-## Getting Started
+A beautiful wedding website for our traditional Rajasthani wedding celebration.
 
-First, run the development server:
+**Wedding Date:** February 4, 2026  
+**Location:** Ajmer, Rajasthan
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## How to Change the Hero Image
+
+Your pre-wedding photo will appear as the full-screen background on the home page.
+
+### Step 1: Add Your Photo
+
+Save your photo to:
+```
+public/images/hero.jpg
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Supported formats:** `.jpg`, `.jpeg`, `.png`, `.webp`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Step 2: (Optional) Use a Different File Name
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If your photo has a different name, edit `app/page.tsx` and find this line:
 
-## Learn More
+```javascript
+backgroundImage: `url('/images/hero.jpg')`,
+```
 
-To learn more about Next.js, take a look at the following resources:
+Change `hero.jpg` to your file name, for example:
+```javascript
+backgroundImage: `url('/images/ankit-spandita.jpg')`,
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Tips for Best Results
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Recommended size:** At least 1920x1080 pixels
+- **Orientation:** Landscape works best for desktop, but the image will center on mobile
+- **Style:** Photos with darker areas at bottom work well (text appears there)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How to Update Content
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Venue Details
+Edit `app/venue/page.tsx` to add your actual venue names and addresses.
+
+### Your Story
+Edit `app/story/page.tsx` to add your love story and timeline.
+
+### Add More Photos
+Place photos in `public/images/` and reference them in your pages.
+
+---
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+---
+
+## Tech Stack
+
+- Next.js 14
+- Tailwind CSS
+- Framer Motion
+- Traditional Indian SVG icons
+
+---
+
+Made with ❤️ for Ankit & Spandita's wedding
