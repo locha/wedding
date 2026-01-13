@@ -50,8 +50,7 @@ export default function Footer() {
             { href: "/", label: "Home" },
             { href: "/events", label: "Events" },
             { href: "/venue", label: "Venue" },
-            { href: "/story", label: "Our Story" },
-          ].map((link, index) => (
+          ].map((link, index, arr) => (
             <span key={link.href} className="flex items-center gap-8">
               <Link
                 href={link.href}
@@ -59,7 +58,7 @@ export default function Footer() {
               >
                 {link.label}
               </Link>
-              {index < 3 && <span className="text-gold-400 hidden sm:inline">❧</span>}
+              {index < arr.length - 1 && <span className="text-gold-400 hidden sm:inline">❧</span>}
             </span>
           ))}
         </div>

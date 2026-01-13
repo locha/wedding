@@ -296,12 +296,6 @@ export default function Home() {
                 title: "Venue",
                 description: "Find directions and accommodation info",
               },
-              {
-                href: "/story",
-                icon: "💕",
-                title: "Our Story",
-                description: "Learn how our journey began",
-              },
             ].map((card, index) => (
               <motion.div
                 key={card.href}

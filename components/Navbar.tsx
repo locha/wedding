@@ -8,7 +8,6 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
   { href: "/venue", label: "Venue" },
-  { href: "/story", label: "Our Story" },
 ];
 
 export default function Navbar() {

@@ -1,23 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { OrnamentDivider, RoseGarland, FloralVine } from "@/components/Decorations";
+import { OrnamentDivider, RoseGarland, FloralVine, FloatingPetals } from "@/components/Decorations";
 
 const venues = [
   {
     day: "February 3rd",
-    name: "Venue Name - Day 1",
-    address: "Address Line 1, Address Line 2, Ajmer, Rajasthan - 305001",
+    name: "Maheshwari Seva Sadan",
+    address: "Christian Ganj, Ajmer, Rajasthan - 305001",
     events: ["Haldi Ceremony", "Sagayi"],
-    mapUrl: "https://maps.google.com/?q=Ajmer,Rajasthan",
+    mapUrl: "https://maps.app.goo.gl/8dBdo5BVQq51hFUb9",
     color: "sage",
   },
   {
     day: "February 4th",
-    name: "Venue Name - Day 2",
-    address: "Address Line 1, Address Line 2, Ajmer, Rajasthan - 305001",
+    name: "Hotel Merwara Estate",
+    address: "Daulat Bagh Road, Ajmer, Rajasthan - 305001",
     events: ["Ghudchadhi & Baraat", "Varmala & Phere", "Sangeet"],
-    mapUrl: "https://maps.google.com/?q=Ajmer,Rajasthan",
+    mapUrl: "https://maps.app.goo.gl/ANmVYjo9Lhgba8ZAA",
     color: "rose",
   },
 ];
@@ -27,7 +27,7 @@ const travelTips = [
     icon: "✈️",
     title: "By Air",
     description:
-      "The nearest airport is Jaipur International Airport (JAI), approximately 135 km from Ajmer. Taxis and buses are available from the airport.",
+      "The nearest airport are Kishangarh Airport and Jaipur International Airport (JAI)",
   },
   {
     icon: "🚂",
@@ -43,31 +43,12 @@ const travelTips = [
   },
 ];
 
-const accommodations = [
-  {
-    name: "Hotel Placeholder 1",
-    type: "Luxury",
-    distance: "2 km from venue",
-    contact: "+91 XXXXX XXXXX",
-  },
-  {
-    name: "Hotel Placeholder 2",
-    type: "Mid-range",
-    distance: "1.5 km from venue",
-    contact: "+91 XXXXX XXXXX",
-  },
-  {
-    name: "Hotel Placeholder 3",
-    type: "Budget-friendly",
-    distance: "1 km from venue",
-    contact: "+91 XXXXX XXXXX",
-  },
-];
-
 export default function VenuePage() {
   return (
-    <div className="min-h-screen pt-24 pb-16 bg-cream relative overflow-hidden">
-      {/* Decorative vines */}
+    <>
+      <FloatingPetals />
+      <div className="min-h-screen pt-24 pb-16 bg-cream relative overflow-hidden">
+        {/* Decorative vines */}
       <FloralVine className="absolute top-20 left-0 w-20 h-80 opacity-30 hidden lg:block" side="left" />
       <FloralVine className="absolute top-40 right-0 w-20 h-80 opacity-30 hidden lg:block" side="right" />
       
@@ -203,7 +184,7 @@ export default function VenuePage() {
       </section>
 
       {/* Travel Tips */}
-      <section className="px-4 mb-16 relative z-10">
+      <section className="px-4 relative z-10">
         <div className="max-w-5xl mx-auto">
           <OrnamentDivider className="mb-12" />
           
@@ -237,65 +218,8 @@ export default function VenuePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Accommodations */}
-      <section className="px-4 relative z-10">
-        <div className="max-w-5xl mx-auto">
-          <OrnamentDivider className="mb-12" />
-          
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="font-script text-4xl text-rose-600 mb-4">
-              Where to Stay
-            </h2>
-            <p className="font-body text-sage-600">
-              Here are some accommodation options near the venue
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {accommodations.map((hotel, index) => (
-              <motion.div
-                key={hotel.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-lg border border-sage-200"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="font-display text-lg text-sage-700 font-semibold">
-                    {hotel.name}
-                  </h3>
-                  <span className="bg-gold-100 text-gold-700 text-xs px-3 py-1 rounded-full font-body">
-                    {hotel.type}
-                  </span>
-                </div>
-                <p className="font-body text-sm text-sage-500 mb-2 flex items-center gap-2">
-                  <span>📍</span> {hotel.distance}
-                </p>
-                <p className="font-body text-sm text-sage-500 flex items-center gap-2">
-                  <span>📞</span> {hotel.contact}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-          
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center font-body text-sm text-sage-400 mt-8 italic"
-          >
-            * Please update this section with actual hotel details
-          </motion.p>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

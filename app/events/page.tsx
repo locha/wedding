@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import EventCard from "@/components/EventCard";
-import { OrnamentDivider, RoseGarland, FloralVine } from "@/components/Decorations";
+import { OrnamentDivider, RoseGarland, FloralVine, FloatingPetals } from "@/components/Decorations";
 
 const events = [
   {
@@ -49,8 +49,10 @@ const events = [
 
 export default function EventsPage() {
   return (
-    <div className="min-h-screen pt-24 pb-16 bg-cream relative overflow-hidden">
-      {/* Decorative vines */}
+    <>
+      <FloatingPetals />
+      <div className="min-h-screen pt-24 pb-16 bg-cream relative overflow-hidden">
+        {/* Decorative vines */}
       <FloralVine className="absolute top-20 left-0 w-20 h-80 opacity-30 hidden lg:block" side="left" />
       <FloralVine className="absolute top-40 right-0 w-20 h-80 opacity-30 hidden lg:block" side="right" />
       
@@ -91,7 +93,7 @@ export default function EventsPage() {
           >
             <div className="h-px flex-1 bg-gradient-to-r from-transparent to-sage-400" />
             <div className="bg-gradient-to-r from-sage-500 to-sage-600 text-white px-8 py-3 rounded-full font-display text-xl shadow-lg">
-              📅 February 3rd, 2026
+              February 3rd, 2026
             </div>
             <div className="h-px flex-1 bg-gradient-to-l from-transparent to-sage-400" />
           </motion.div>
@@ -120,7 +122,7 @@ export default function EventsPage() {
           >
             <div className="h-px flex-1 bg-gradient-to-r from-transparent to-rose-400" />
             <div className="bg-gradient-to-r from-rose-500 to-rose-600 text-white px-8 py-3 rounded-full font-display text-xl shadow-lg">
-              🕉️ February 4th, 2026
+               February 4th, 2026
             </div>
             <div className="h-px flex-1 bg-gradient-to-l from-transparent to-rose-400" />
           </motion.div>
@@ -136,43 +138,8 @@ export default function EventsPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Dress Code */}
-      <section className="px-4 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <OrnamentDivider className="mb-12" />
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 sm:p-10 shadow-lg border border-sage-200 text-center ornate-frame"
-          >
-            <h2 className="font-display text-2xl sm:text-3xl text-sage-700 mb-4 font-semibold">
-              👗 Dress Code
-            </h2>
-            <p className="font-body text-lg text-sage-600 mb-8">
-              We encourage traditional Rajasthani attire to celebrate our heritage
-            </p>
-            
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div className="p-6 bg-rose-50 rounded-2xl border border-rose-200">
-                <h3 className="font-display text-xl text-rose-600 mb-3">For Ladies</h3>
-                <p className="font-body text-sage-600">
-                  Sarees, Lehengas, or traditional Rajasthani Ghagra-Choli in vibrant colors
-                </p>
-              </div>
-              <div className="p-6 bg-sage-50 rounded-2xl border border-sage-200">
-                <h3 className="font-display text-xl text-sage-600 mb-3">For Gentlemen</h3>
-                <p className="font-body text-sage-600">
-                  Kurta-Pajama, Sherwani, or Jodhpuri suit with traditional Safa
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

@@ -46,9 +46,6 @@ backgroundImage: `url('/images/ankit-spandita.jpg')`,
 ### Venue Details
 Edit `app/venue/page.tsx` to add your actual venue names and addresses.
 
-### Your Story
-Edit `app/story/page.tsx` to add your love story and timeline.
-
 ### Add More Photos
 Place photos in `public/images/` and reference them in your pages.
 
